@@ -1,0 +1,40 @@
+[Unit]
+Description=WhatsApp para Claude (servidor MCP sobre WhatsApp Web)
+Documentation=https://github.com/juancarloslin/whatsapp-claude
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=whatsapp-claude
+Group=whatsapp-claude
+Environment=WA_STATE_DIR=/var/lib/whatsapp-claude
+EnvironmentFile=/etc/whatsapp-claude/config.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /usr/lib/whatsapp-claude/bin/whatsapp-claude.js serve
+Restart=on-failure
+RestartSec=5
+StateDirectory=whatsapp-claude
+StateDirectoryMode=0700
+UMask=0077
+
+# Endurecimiento
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
