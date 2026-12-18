@@ -22,11 +22,11 @@ jobs:
 
       - name: Pruebas
         run: |
-          npm ci --no-audit --no-fund
+          npm install --no-audit --no-fund
           npm test
 
       - name: Construir RPM
-        run: packaging/build-rpm.sh
+        run: bash packaging/build-rpm.sh
 
       - name: Verificar instalación del RPM
         run: |

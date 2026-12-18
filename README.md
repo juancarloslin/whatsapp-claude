@@ -62,7 +62,7 @@ en el paquete; no hay módulos nativos, por eso es `noarch`.
 sudo dnf install -y git nodejs npm rpm-build
 git clone https://github.com/juancarloslin/whatsapp-claude.git
 cd whatsapp-claude
-packaging/build-rpm.sh
+bash packaging/build-rpm.sh
 sudo dnf install ./dist/whatsapp-claude-*.noarch.rpm
 ```
 

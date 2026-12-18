@@ -15,8 +15,10 @@ rm -rf "$ROOT/build"
 mkdir -p "$TOP"/{BUILD,RPMS,SOURCES,SPECS,SRPMS} "$STAGE"
 
 # Fuente con las dependencias de producción incluidas
-cp -a bin src packaging package.json package-lock.json README.md LICENSE "$STAGE/"
-( cd "$STAGE" && npm ci --omit=dev --ignore-scripts --no-audit --no-fund )
+cp -a bin src packaging package.json README.md LICENSE "$STAGE/"
+[ -f package-lock.json ] && cp package-lock.json "$STAGE/"
+if [ -f "$STAGE/package-lock.json" ]; then NPMCMD=ci; else NPMCMD=install; fi
+( cd "$STAGE" && npm $NPMCMD --omit=dev --ignore-scripts --no-audit --no-fund )
 # Quitar archivos que no se usan en tiempo de ejecución
 find "$STAGE/node_modules" \( -name '*.map' -o -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \
   -o -name '*.md' -o -name '*.markdown' -o -name 'CHANGELOG*' -o -name '.github' \) -prune -exec rm -rf {} +

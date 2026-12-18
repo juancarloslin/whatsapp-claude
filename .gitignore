@@ -3,3 +3,4 @@ build/
 dist/
 data/
 *.log
+package-lock.json
